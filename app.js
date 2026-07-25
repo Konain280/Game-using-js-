@@ -1,0 +1,64 @@
+let userScore = 0;
+let computerScore = 0;
+
+const choices = document.querySelectorAll(".choice");
+const msg = document.querySelector("#msg");
+const userScorePara = document.querySelector("#user-score");
+const computerScorePara = document.querySelector("#computer-score");
+
+// Generate Computer Choice
+const genComputerChoice = () => {
+    const options = ["rock", "paper", "scissors"];
+    const randomIndex = Math.floor(Math.random() * 3);
+    return options[randomIndex];
+};
+
+// Draw Game
+const drawGame = () => {
+    msg.innerText = "Game Draw!";
+    msg.style.backgroundColor = "#081b31";
+};
+
+// Show Winner
+const showWinner = (userWin, userChoice, computerChoice) => {
+    if (userWin) {
+        userScore++;
+        userScorePara.innerText = userScore;
+        msg.innerText = `You Win! ${userChoice} beats ${computerChoice}`;
+        msg.style.backgroundColor = "green";
+    } else {
+        computerScore++;
+        computerScorePara.innerText = computerScore;
+        msg.innerText = `You Lose! ${computerChoice} beats ${userChoice}`;
+        msg.style.backgroundColor = "red";
+    }
+};
+
+// Play Game
+const playGame = (userChoice) => {
+    const computerChoice = genComputerChoice();
+
+    if (userChoice === computerChoice) {
+        drawGame();
+    } else {
+        let userWin = true;
+
+        if (userChoice === "rock") {
+            userWin = computerChoice === "paper" ? false : true;
+        } else if (userChoice === "paper") {
+            userWin = computerChoice === "scissors" ? false : true;
+        } else {
+            userWin = computerChoice === "rock" ? false : true;
+        }
+
+        showWinner(userWin, userChoice, computerChoice);
+    }
+};
+
+// User Click
+choices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+        const userChoice = choice.getAttribute("id");
+        playGame(userChoice);
+    });
+});
